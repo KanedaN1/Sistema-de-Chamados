@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolve - Sistema de Chamados</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body class="dark-theme">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <i class='bx bx-support'></i>
+            <span>TechSolve</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-tab="dashboard">
+                <i class='bx bx-grid-alt'></i>
+                <span>Dashboard</span>
+            </li>
+            <li data-tab="tickets">
+                <i class='bx bx-list-ul'></i>
+                <span>Chamados</span>
+            </li>
+            <li data-tab="new-ticket">
+                <i class='bx bx-plus-circle'></i>
+                <span>Novo Chamado</span>
+            </li>
+        </ul>
+        <div class="profile">
+            <div class="profile-img">
+                <img src="https://ui-avatars.com/api/?name=Admin+TI&background=random" alt="Admin">
+            </div>
+            <div class="profile-info">
+                <h4>Admin T.I.</h4>
+                <p>Nível 3</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header>
+            <div class="search-bar">
+                <i class='bx bx-search'></i>
+                <input type="text" id="searchInput" placeholder="Buscar chamados...">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn"><i class='bx bx-bell'></i></button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <div class="content-area">
+            
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <h2 class="section-title">Dashboard Operacional</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon open"><i class='bx bx-folder-open'></i></div>
+                        <div class="stat-details">
+                            <h3>Abertos</h3>
+                            <h2 id="countOpen">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon progress"><i class='bx bx-loader-circle'></i></div>
+                        <div class="stat-details">
+                            <h3>Em Andamento</h3>
+                            <h2 id="countProgress">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon closed"><i class='bx bx-check-circle'></i></div>
+                        <div class="stat-details">
+                            <h3>Resolvidos</h3>
+                            <h2 id="countClosed">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total"><i class='bx bx-bar-chart-alt-2'></i></div>
+                        <div class="stat-details">
+                            <h3>Total</h3>
+                            <h2 id="countTotal">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-bottom">
+                    <div class="recent-tickets glass-panel">
+                        <h3>Chamados Recentes</h3>
+                        <div class="table-container">
+                            <table class="tickets-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Status</th>
+                                        <th>Prioridade</th>
+                                        <th>Data</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTicketsBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tickets List Tab -->
+            <section id="tickets" class="tab-content">
+                <div class="section-header">
+                    <h2 class="section-title">Gerenciamento de Chamados</h2>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="glass-input">
+                            <option value="all">Todos os Status</option>
+                            <option value="Aberto">Aberto</option>
+                            <option value="Em Andamento">Em Andamento</option>
+                            <option value="Resolvido">Resolvido</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container glass-panel full-height">
+                    <table class="tickets-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuário</th>
+                                <th>Título</th>
+                                <th>Categoria</th>
+                                <th>Prioridade</th>
+                                <th>Status</th>
+                                <th>Data</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allTicketsBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- New Ticket Tab -->
+            <section id="new-ticket" class="tab-content">
+                <h2 class="section-title">Abrir Novo Chamado</h2>
+                <div class="form-container glass-panel">
+                    <form id="ticketForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Nome do Solicitante</label>
+                                <input type="text" id="userName" required placeholder="Ex: João Silva" class="glass-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="userDepartment">Departamento</label>
+                                <select id="userDepartment" required class="glass-input">
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="RH">Recursos Humanos</option>
+                                    <option value="Financeiro">Financeiro</option>
+                                    <option value="Comercial">Comercial</option>
+                                    <option value="Diretoria">Diretoria</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticketTitle">Título do Problema</label>
+                            <input type="text" id="ticketTitle" required placeholder="Resumo curto do problema" class="glass-input">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="ticketCategory">Categoria</label>
+                                <select id="ticketCategory" required class="glass-input">
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="Hardware">Hardware (PC, Impressora)</option>
+                                    <option value="Software">Software (Sistemas, ERP)</option>
+                                    <option value="Rede">Rede / Internet</option>
+                                    <option value="Acesso">Acessos / Senhas</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="ticketPriority">Prioridade</label>
+                                <select id="ticketPriority" required class="glass-input">
+                                    <option value="Baixa">Baixa (Não impacta o trabalho)</option>
+                                    <option value="Média">Média (Impacto parcial)</option>
+                                    <option value="Alta">Alta (Parada total)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ticketDescription">Descrição Detalhada</label>
+                            <textarea id="ticketDescription" rows="5" required placeholder="Descreva o problema com o máximo de detalhes..." class="glass-input"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary">Criar Chamado</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for viewing/editing ticket -->
+    <div class="modal" id="ticketModal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <div class="modal-header">
+                <h2 id="modalTitle">Chamado #<span id="modalId"></span></h2>
+                <span class="badge" id="modalBadgeStatus">Status</span>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-info-grid">
+                    <div class="info-item">
+                        <i class='bx bx-user'></i>
+                        <div>
+                            <small>Solicitante</small>
+                            <strong id="modalUser"></strong>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class='bx bx-building'></i>
+                        <div>
+                            <small>Departamento</small>
+                            <strong id="modalDept"></strong>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class='bx bx-category'></i>
+                        <div>
+                            <small>Categoria</small>
+                            <strong id="modalCat"></strong>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class='bx bx-calendar'></i>
+                        <div>
+                            <small>Data</small>
+                            <strong id="modalDate"></strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-desc">
+                    <strong>Descrição do Problema:</strong>
+                    <div class="desc-box" id="modalDescText"></div>
+                </div>
+
+                <div class="modal-actions-form">
+                    <div class="form-group">
+                        <label for="modalStatus">Atualizar Status</label>
+                        <select id="modalStatus" class="glass-input">
+                            <option value="Aberto">Aberto</option>
+                            <option value="Em Andamento">Em Andamento</option>
+                            <option value="Resolvido">Resolvido</option>
+                        </select>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="btn-success" id="btnUpdateStatus">Salvar Status</button>
+                        <button class="btn-danger" id="btnDeleteTicket">Excluir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Notificação</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
